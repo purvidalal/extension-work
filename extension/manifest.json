@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Co-Write Lab",
+  "name": "AI Co-Writing Extension",
   "version": "0.1.0",
-  "description": "Research prototype: real-time AI writing suggestions on Reddit and X, with randomized assignment and interaction logging.",
+  "description": "Prototype: real-time AI writing suggestions on Reddit and X, with randomized assignment and interaction logging.",
   "permissions": ["storage"],
   "host_permissions": [
     "https://*.reddit.com/*",
@@ -26,6 +26,6 @@
   ],
   "options_page": "options.html",
   "action": {
-    "default_title": "Co-Write Lab settings"
+    "default_title": "AI Co-Writing Extension settings"
   }
 }

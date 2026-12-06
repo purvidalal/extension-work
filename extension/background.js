@@ -120,7 +120,7 @@ async function logEventNow(event) {
     return { logged: true, sent: batch.length };
   } catch (err) {
     await chrome.storage.local.set({ pendingEvents: batch.slice(-MAX_QUEUE) });
-    console.warn("[Co-Write Lab] queued event:", err.message);
+    console.warn("[AI Co-Writing] queued event:", err.message);
     return { logged: false, queued: batch.length, error: err.message };
   }
 }

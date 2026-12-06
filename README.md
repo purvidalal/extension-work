@@ -1,15 +1,18 @@
-# Co-Write Lab
+# AI Co-Writing Extension
 
-A small research tool for studying **how people write with AI assistance on social media**.
-It is a Chrome extension (Manifest V3) that offers real-time AI suggestions while you write a
-comment on Reddit or X, randomly assigns each participant to a type of assistance, logs what
-they do with every suggestion to Supabase, and comes with a Python script that compares the
-conditions.
+A Chrome extension that gives real-time AI writing suggestions while you write a comment on
+Reddit or X, to study how people write with AI assistance and whether different kinds of AI help
+change what they write.
+
+Each user is randomly assigned to a type of assistance. Everything they do with a suggestion
+(insert, edit, dismiss, ignore) is logged to Supabase, and a Python script compares the
+conditions. Together these form a small end-to-end randomized experiment on human-AI co-writing:
+the intervention, the data pipeline and the analysis.
 
 ```
  Reddit / X page                       Extension                                   Cloud
 ┌──────────────────┐   input events  ┌───────────────────────┐   suggestion   ┌──────────────────┐
-│ comment box      │ ──────────────► │ content.js            │ ◄────────────► │ background.js     │ ──► Anthropic / OpenAI API
+│ comment box      │ ──────────────► │ content.js            │ ◄────────────► │ background.js     │ ──► Anthropic / OpenAI / Gemini
 │ (textarea or     │ ◄────────────── │  • finds the editor    │   log events   │  • random assign  │
 │  contenteditable)│  insert text    │  • suggestion panel    │ ─────────────► │  • LLM calls      │ ──► Supabase (insert-only)
 └──────────────────┘                 │  • tracks outcomes     │                │  • retry queue    │

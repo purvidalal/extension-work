@@ -105,7 +105,7 @@
 
   // ---------- suggestion panel (isolated in a shadow root so site CSS can't touch it) ----------
   const host = document.createElement("div");
-  host.id = "cowrite-lab-root";
+  host.id = "ai-cowriting-root";
   host.style.cssText = "all: initial; position: fixed; top: 0; left: 0; z-index: 2147483647;";
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = `
@@ -268,8 +268,8 @@
     if (!state.hasKey) {
       if (!keyNoticeShown) {
         keyNoticeShown = true;
-        showPanel("Add your AI provider API key in the Co-Write Lab settings to start getting suggestions.", {
-          mode: "notice", tag: "Co-Write Lab", acceptLabel: "Open settings",
+        showPanel("Add your AI provider API key in the extension settings to start getting suggestions.", {
+          mode: "notice", tag: "AI Co-Writing", acceptLabel: "Open settings",
         });
       }
       return;

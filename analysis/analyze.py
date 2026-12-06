@@ -1,5 +1,5 @@
 """
-Co-Write Lab analysis: compare how participants in each AI-assistance condition
+AI Co-Writing Extension analysis: compare how participants in each AI-assistance condition
 use suggestions, and how AI-assisted text differs from what people write themselves.
 
 Usage

@@ -1,4 +1,4 @@
--- Co-Write Lab database schema.
+-- AI Co-Writing Extension: database schema.
 -- Paste this whole file into Supabase -> SQL Editor -> New query, then click Run.
 
 -- One row per enrolled participant (created when they consent).
