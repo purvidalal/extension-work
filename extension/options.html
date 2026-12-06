@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Co-Write Lab: Settings</title>
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main>
+  <h1>Co-Write Lab settings</h1>
+  <p class="sub" id="consentLine"></p>
+
+  <div class="card">
+    <h2>AI provider</h2>
+    <label for="provider">Provider</label>
+    <select id="provider">
+      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="openai">OpenAI</option>
+      <option value="gemini">Google Gemini (free tier)</option>
+    </select>
+
+    <label for="apiKey">API key</label>
+    <input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+    <p class="hint">Stored only in this browser (<code>chrome.storage.local</code>) and sent only to the provider you choose.</p>
+
+    <label for="model">Model (optional)</label>
+    <input type="text" id="model" spellcheck="false">
+    <p class="hint">Leave blank to use the default shown. Any current small, fast model works well.</p>
+
+    <label class="inline"><input type="checkbox" id="enabled"> Show AI suggestions while I write</label>
+
+    <div class="row">
+      <button class="primary" id="save">Save</button>
+      <button id="test">Test setup</button>
+      <span class="status" id="saveStatus"></span>
+    </div>
+    <pre class="status" id="testOut" hidden></pre>
+  </div>
+
+  <div class="card">
+    <h2>Study</h2>
+    <p>Participant ID: <code id="pid">–</code></p>
+    <p class="hint">Quote this ID to the researcher if you want your contributed data deleted.</p>
+    <div class="row">
+      <button class="danger" id="withdraw">Withdraw and clear local data</button>
+      <span class="status" id="withdrawStatus"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Researcher tools (testing only)</summary>
+      <p>Assigned condition: <code id="condition">–</code> <span class="status" id="testFlag"></span></p>
+      <p>Events waiting to upload: <code id="queue">0</code></p>
+      <label for="forceCondition">Re-enroll as a test participant in condition</label>
+      <select id="forceCondition">
+        <option value="autocomplete">autocomplete</option>
+        <option value="perspective">perspective</option>
+      </select>
+      <p class="hint">Creates a new participant ID marked <code>is_test = true</code>, so you can generate pilot data in both arms. Real participants are assigned at random.</p>
+      <div class="row"><button id="force">Re-enroll</button><span class="status" id="forceStatus"></span></div>
+    </details>
+  </div>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Co-Write Lab: Welcome</title>
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main>
+  <h1>Co-Write Lab</h1>
+  <p class="sub">A research prototype studying how people write with AI assistance online.</p>
+
+  <section id="consent">
+    <div class="card">
+      <h2>What this study involves</h2>
+      <p>While you write a post or comment on Reddit or X, the extension may show a short AI-generated suggestion. You can insert it, edit it, or ignore it. Participants are randomly assigned to one of several kinds of suggestions.</p>
+
+      <h2>What is recorded</h2>
+      <ul>
+        <li>The text of drafts you write in comment and post boxes on Reddit and X, while you are typing them.</li>
+        <li>The suggestions you are shown, and whether you insert, edit, dismiss, or ignore them.</li>
+        <li>The page path (for example <code>/r/science/comments/…</code>) and timestamps.</li>
+        <li>A random participant ID. Your name, username, and account are not recorded.</li>
+      </ul>
+
+      <h2>What is not recorded</h2>
+      <ul>
+        <li>Your browsing history, other websites, or anything you type outside Reddit and X.</li>
+        <li>Your AI provider API key (it stays in your browser and is sent only to that provider).</li>
+      </ul>
+
+      <h2>Your choices</h2>
+      <p>Taking part is voluntary. You can pause suggestions or withdraw at any time from the extension settings, or simply uninstall it. To have data you already contributed deleted, contact the researcher with the participant ID shown in settings.</p>
+      <p class="hint">Prototype note: in a real study this page would be replaced by the IRB-approved consent form.</p>
+    </div>
+
+    <div class="card">
+      <label class="inline"><input type="checkbox" id="agree"> I am 18 or older, I have read the information above, and I agree to take part.</label>
+      <div class="row">
+        <button class="primary" id="consentBtn" disabled>I agree, start</button>
+        <span class="status" id="consentStatus"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <div class="card">
+      <h2>You're set up</h2>
+      <p>Your participant ID is <code id="pid"></code>.</p>
+      <p>Last step: open settings and add an API key from Anthropic or OpenAI so the extension can generate suggestions. Then write a comment on Reddit or X and pause for a second.</p>
+      <p class="status" id="registerNote"></p>
+      <div class="row"><button class="primary" id="openSettings">Open settings</button></div>
+    </div>
+  </section>
+</main>
+<script src="onboarding.js"></script>
+</body>
+</html>

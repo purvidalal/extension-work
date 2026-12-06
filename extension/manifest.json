@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Co-Write Lab",
+  "version": "0.1.0",
+  "description": "Research prototype: real-time AI writing suggestions on Reddit and X, with randomized assignment and interaction logging.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.reddit.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://*.supabase.co/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.reddit.com/*", "https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Co-Write Lab settings"
+  }
+}
